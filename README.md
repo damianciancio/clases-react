@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# Repositorio para clases de React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+El repositorio está dividido en carpetas:
+- La carpeta proyecto-inicial-html-css es donde está el código que fuimos haciendo durante las clases de HTML y CSS.
+- La carpeta react-proyect contiene el proyecto de react terminado, migrando el proyecto inicial desde un simple HTML y CSS a React
+- La carpeta backend tiene un proyecto de node que consiste en un servidor web simple que sirve noticias alojadas en memoria
 
-Currently, two official plugins are available:
+La idea es que vayan siguiendo el video y entendiendo los conceptos. Luego, pueden por su propia cuenta iniciar un proyecto en React y aplicar lo aprendido, tanto migrando por su cuenta el sitio de noticias, o realizando cualquier otra página a modo de práctica. También pueden empezar a plantear su proyecto de frontend para la parte de regularidad, planteando las principales pantallas, la navegación y algunas páginas con datos hardcodeados para empezar.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Videos
+### Clase 1: 
+React - Conceptos generales
+Inicialización de proyecto
+Render function
+Componentes
+useState
+Parametrización de componentes
 
-## React Compiler
+https://youtu.be/dhwy8OoDzgE
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+### Clase 2:
+useEffect
+Llamada a servicios externos asíncronos
+Llamada a API Rest
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+https://youtu.be/mzBJLij6tPI
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Clase 3:
+React Router
+Creación de rutas y asociación a componentes
+Uso de layouts
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+https://youtu.be/I04npaA40Nw
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Instrucciones para levantar el backend
+1. Moverse dentro del directorio de backend en la consola
+2. Ejecutar pnpm install (o npm install, el que usen) para instalar las dependencias
+3. Levantar el servidor con pnpm run start:dev (npm run start:dev)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Van a ver en consola el mensaje "Server running on port 3000"
+Deberían tener libre ese puerto para que funcione, o entrar al código y cambiarle el puerto

@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import './App.css'
-import NewComponent from './components/NewComponent';
-import Sidebar from './components/Sidebar';
-import FormNew from './components/FormNew';
-import { getAll } from './services/newsService';
-import type { New } from './models/new.class.ts';
+import './styles.css'
+import type { New } from '../../models/new.class.ts';
+import { getAll } from '../../services/newsService.ts';
+import NewComponent from '../../components/NewComponent.tsx';
 
-function App() {
+
+export function HomeView() {
 
   const [pais, setPais] = useState("Argentina");
   const [newsList, setNewsList] = useState<New[]>([]);
@@ -20,29 +19,8 @@ function App() {
     setLikes(likes + quantity);
   }
 
-  function handleNewNew(createdNew: New) {
-    setNewsList(
-      [
-        ...newsList,
-        createdNew,
-      ]
-    );
-  }
-
   return (
     <>
-    <nav>
-        <div>
-          <img id="site-logo" src="images/luna.webp" alt="La luna y la tierra" />
-        </div>
-        <div>
-          <a href="users.html">Ver usuarios</a>
-          <a href="https://www.google.com">Ver google</a>
-        </div>
-      </nav>
-      <div id="page-container">
-        <Sidebar />
-        <main>
           <h1 id="page-title" >Noticias</h1>
           <div>
             <div>
@@ -51,10 +29,6 @@ function App() {
             </div>
             <div>
               <span>Valor del filtro: {pais}</span>
-            </div>
-
-            <div>
-              <FormNew onNewNew={handleNewNew} />
             </div>
 
             <div>
@@ -72,6 +46,7 @@ function App() {
                   return (
                     <NewComponent
                       key={newObject.id}
+                      id={newObject.id}
                       title={newObject.title}
                       content={newObject.content}
                     />
@@ -80,22 +55,7 @@ function App() {
               }
               
             </section>
-          </div>
-        </main>
-        <aside id="link-list-container">
-          <h2 className="subtitle">Lista de enlaces</h2>
-          <a href="https://www.google.com">Google</a>
-          <a href="https://www.facebook.com">Facebook</a>
-          <div className="chat-container">
-            <button>Chat!</button>
-          </div>
-        </aside>
-      </div>
-      <footer>
-        <p>Copyright 2026 DSW</p>
-      </footer>
+        </div>
     </>
   )
 }
-
-export default App

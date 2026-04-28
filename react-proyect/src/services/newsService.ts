@@ -1,4 +1,4 @@
-import { api } from './api';
+import { api, ApiError } from './api';
 
 export const getAll = async ({ filters }: { filters: { pais: string } }) => {
     try {
@@ -28,6 +28,24 @@ export const createNew = async (title: string, content: string, pais: string) =>
         return data.data;
     } catch (error) {
         console.error('Error creating news:', error);
+        throw error;
+    }
+}
+
+export const getOneById = async (id: number | string) => {
+    try {
+        const response = await api(`/news/${id}`);
+        const data = await response.json();
+
+        if (!response.status.toString().startsWith("2")) {
+            throw new ApiError(
+                data.message,
+                response.status,
+            );
+        }
+
+        return data.data;
+    } catch (error) {
         throw error;
     }
 }
