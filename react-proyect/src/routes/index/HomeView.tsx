@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import './styles.css'
 import type { New } from '../../models/new.class.ts';
 import { getAll } from '../../services/newsService.ts';
 import NewComponent from '../../components/NewComponent.tsx';
+import { TemaContext } from '../../layouts/DefaultLayout.tsx';
 
 
 export function HomeView() {
@@ -10,6 +11,9 @@ export function HomeView() {
   const [pais, setPais] = useState("Argentina");
   const [newsList, setNewsList] = useState<New[]>([]);
   const [likes, setLikes] = useState(0);
+
+  const { tema, setTema } = useContext(TemaContext);
+
 
   useEffect(() => {
     getAll({ filters: { pais } }).then(data => setNewsList(data));
